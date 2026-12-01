@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artificial Intelligence and the Future of International Business</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="backdrop"></div>
+<canvas id="stage" aria-label="3D illustration. Drag to rotate."></canvas>
+<div id="shade"></div>
+<div id="labels"></div>
+<div id="notice" hidden>3D could not load (internet or WebGL is unavailable). The slides still work.</div>
+<div id="progress"><i></i></div>
+<nav id="parts" aria-label="Chapters"></nav>
+<div id="tooltip" hidden></div>
+
+<main id="deck">
+
+<!-- ========== INTRO ========== -->
+<section class="slide cover" data-part="intro" data-scene="title">
+  <p class="kicker">International Business · 2026</p>
+  <h1>Artificial Intelligence <span>and the Future of</span> International Business</h1>
+  <p class="lead">A tool, a threat, or an opportunity?</p>
+  <div class="logos">
+    <span data-logo="microsoft"></span><span data-logo="google"></span><span data-logo="openai"></span><span data-logo="meta"></span>
+    <span data-logo="amazon"></span><span data-logo="nvidia"></span><span data-logo="anthropic"></span>
+  </div>
+  <p class="hint">→ next step · drag the 3D model to rotate · F full screen</p>
+</section>
+
+<section class="slide wide" data-part="intro" data-scene="ambient">
+  <p class="kicker">Roadmap</p>
+  <h2>Our journey in <em>six steps</em></h2>
+  <ol class="road">
+    <li><i>🛠️</i><b>The Tool</b><p>What AI is and who builds it</p></li>
+    <li><i>🌍</i><b>Opportunity</b><p>How it helps global business</p></li>
+    <li><i>😟</i><b>The Fear</b><p>Will it take our jobs?</p></li>
+    <li><i>🔍</i><b>Reality Check</b><p>Meta, Microsoft, Klarna, Harvard</p></li>
+    <li><i>💡</i><b>The Limits</b><p>The light bulb lesson</p></li>
+    <li><i>🚀</i><b>The Future</b><p>What we should do</p></li>
+  </ol>
+</section>
+
+<section class="slide" data-part="intro" data-scene="poll">
+  <p class="kicker">Before we start</p>
+  <h2>Will AI take your job in the next <em>5 years</em>?</h2>
+  <p>Raise your hand. Each click adds one vote.</p>
+  <div class="row">
+    <button data-vote="0">Yes <b>0</b></button>
+    <button data-vote="1">No <b>0</b></button>
+    <button data-vote="2">Not sure <b>0</b></button>
+    <button class="ghost" data-act="reset">Reset</button>
+  </div>
+  <p class="note">Remember your answer. We return to it at the end.</p>
+</section>
+
+<!-- ========== THE TOOL ========== -->
+<section class="slide wide" data-part="tool" data-scene="ambient" data-steps="2">
+  <p class="kicker">The Tool</p>
+  <h2>AI is a <em>tool</em>, not a boss</h2>
+  <div class="flow">
+    <div class="node"><i>📦</i><b>Data</b><p>Sales, texts, pictures, sensor readings</p></div>
+    <div class="node"><i>🧠</i><b>AI model</b><p>Finds patterns in huge amounts of data</p></div>
+    <div class="node"><i>💬</i><b>Suggestion</b><p>A forecast, a translation, a draft, a warning</p></div>
+    <div class="node key"><i>🧑‍💼</i><b>Person decides</b><p>Checks it, approves it, takes responsibility</p></div>
+  </div>
+  <div class="grid3">
+    <div class="card" data-step="1"><b>Good at</b><p>Speed, many languages, repeated work, spotting patterns.</p></div>
+    <div class="card" data-step="1"><b>Weak at</b><p>It can sound sure and still be wrong. It does not carry responsibility.</p></div>
+    <div class="card accent" data-step="2"><b>Simple rule</b><p>The value comes from <b>how people use it</b>, like electricity or the internet.</p></div>
+  </div>
+</section>
+
+<section class="slide wide" data-part="tool" data-scene="ambient" data-steps="3">
+  <p class="kicker">The Tool · Timeline</p>
+  <h2>70 years from idea to <em>everyday tool</em></h2>
+  <ol class="tl">
+    <li><time>1956</time><p><b>Dartmouth workshop</b>The name “artificial intelligence” takes off</p></li>
+    <li><time>1997</time><span data-logo="ibm"></span><p><b>Deep Blue</b>A computer beats the world chess champion</p></li>
+    <li data-step="1"><time>2012</time><p><b>Deep learning</b>Neural networks leap ahead in image recognition</p></li>
+    <li data-step="1"><time>2016</time><span data-logo="google"></span><p><b>AlphaGo</b>Google DeepMind beats a Go champion</p></li>
+    <li data-step="2"><time>2017</time><span data-logo="google"></span><p><b>Transformer</b>The design behind today’s chatbots</p></li>
+    <li data-step="2"><time>2022</time><span data-logo="openai"></span><p><b>ChatGPT</b>AI reaches ordinary users</p></li>
+    <li data-step="3"><time>2024</time><span data-logo="eu"></span><p><b>EU AI Act</b>A broad AI law enters into force</p></li>
+    <li data-step="3"><time>2025–26</time><p><b>AI agents</b>Software that carries out multi-step tasks</p></li>
+  </ol>
+</section>
+
+<section class="slide wide" data-part="tool" data-scene="ambient" data-steps="3">
+  <p class="kicker">The Tool · Who builds it</p>
+  <h2>The AI <em>value chain</em></h2>
+  <div class="layers">
+    <div class="layer"><div><b>1 · Chips</b><small>The engines. TSMC makes almost every leading AI chip.</small></div><div class="logos"><span data-logo="nvidia"></span><span data-logo="tsmc"></span></div></div>
+    <div class="layer" data-step="1"><div><b>2 · Cloud</b><small>Giant data centres that rent computing power.</small></div><div class="logos"><span data-logo="microsoft"></span><span data-logo="amazon"></span><span data-logo="google"></span></div></div>
+    <div class="layer" data-step="2"><div><b>3 · Models</b><small>The “brains” that read, write and see.</small></div><div class="logos"><span data-logo="openai"></span><span data-logo="anthropic"></span><span data-logo="google"></span><span data-logo="meta"></span><span data-logo="mistral"></span><span data-logo="deepseek"></span></div></div>
+    <div class="layer" data-step="3"><div><b>4 · Business users</b><small>Companies that put AI into daily work.</small></div><div class="logos"><span data-logo="walmart"></span><span data-logo="mastercard"></span><span data-logo="ebay"></span><span data-logo="klarna"></span><span data-logo="uber"></span><span data-logo="maersk"></span></div></div>
+  </div>
+  <p class="note">Why it matters for trade: a few companies and countries control the lower layers.</p>
+</section>
+
+<section class="slide wide" data-part="tool" data-scene="ambient">
+  <p class="kicker">The Tool · Money and use</p>
+  <h2>The world is <em>betting big</em></h2>
+  <div class="grid3 tall">
+    <div class="card">
+      <h3>Company investment in AI <small>US$ billion</small></h3>
+      <div class="vbars" style="--max:600">
+        <div style="--v:253" data-tip="2024: about $253 billion"><span><i><b>253</b></i></span><small>2024</small></div>
+        <div style="--v:582" data-tip="2025: about $582 billion, roughly 130% more"><span><i><b>582</b></i></span><small>2025</small></div>
+      </div>
+      <div class="logos"><span data-logo="stanford"></span></div>
+    </div>
+    <div class="card">
+      <h3>Organisations using AI <small>% of those surveyed</small></h3>
+      <div class="vbars" style="--max:100">
+        <div style="--v:55" data-tip="2023: 55% of surveyed organisations"><span><i><b>55%</b></i></span><small>2023</small></div>
+        <div style="--v:78" data-tip="2024: 78% of surveyed organisations"><span><i><b>78%</b></i></span><small>2024</small></div>
+        <div style="--v:88" data-tip="2025: 88% of surveyed organisations"><span><i><b>88%</b></i></span><small>2025</small></div>
+      </div>
+      <p class="note">Stanford AI Index 2025 and 2026.</p>
+    </div>
+    <figure data-photo="datacenter"></figure>
+  </div>
+</section>
+
+<!-- ========== OPPORTUNITY ========== -->
+<section class="slide wide" data-part="opportunity" data-scene="ambient" data-steps="2">
+  <p class="kicker">Opportunity · World trade</p>
+  <h2>AI could make world trade <em>much bigger</em></h2>
+  <div class="grid3 tall">
+    <div class="card big"><span data-logo="wto"></span><span class="num">+<span data-count="34">34</span>–37%</span><p>possible rise in <b>global trade</b> by 2040</p></div>
+    <div class="card big" data-step="1"><span class="num">+<span data-count="12">12</span>–13%</span><p>possible rise in <b>world GDP</b> by 2040</p></div>
+    <figure data-photo="port"></figure>
+  </div>
+  <div class="card accent" data-step="2"><b>The condition:</b> poorer countries need internet, skills and computing power. In low-income economies the GDP gain is about <b>8%</b> without catching up, and could <b>almost double</b> if the digital and AI gaps narrow.</div>
+  <p class="note">World Trade Report 2025. These are model scenarios, not guarantees.</p>
+</section>
+
+<section class="slide wide" data-part="opportunity" data-scene="ambient" data-steps="2">
+  <p class="kicker">Opportunity · Benefits</p>
+  <h2>Six ways AI helps <em>international business</em></h2>
+  <div class="hub">
+    <div class="card"><i>🌐</i><b>Translation</b><p>Sell in many languages without a big team.</p></div>
+    <div class="card" data-step="1"><i>📈</i><b>Forecasting</b><p>Guess demand, order the right amount, waste less.</p></div>
+    <div class="orb">AI</div>
+    <div class="card"><i>🚚</i><b>Logistics</b><p>Better routes and repairs before a breakdown.</p></div>
+    <div class="card" data-step="1"><i>🛡️</i><b>Fraud control</b><p>Check international payments in seconds.</p></div>
+    <div class="card" data-step="2"><i>💬</i><b>Customer service</b><p>Answer simple questions day and night.</p></div>
+    <div class="card" data-step="2"><i>📄</i><b>Paperwork</b><p>Help prepare customs forms and contracts, then a person checks.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-part="opportunity" data-scene="globe">
+  <p class="kicker">Opportunity · Around the world</p>
+  <h2>AI along the <em>global chain</em></h2>
+  <div class="row tabs">
+    <button data-key="log" class="on">Logistics</button>
+    <button data-key="mkt">Marketing</button>
+    <button data-key="fin">Finance</button>
+    <button data-key="srv">Service</button>
+    <button data-key="ret">Retail</button>
+  </div>
+  <div class="card" data-info="log"><b>Moving goods.</b> Planning routes, predicting delays and machine failures.<div class="logos"><span data-logo="maersk"></span><span data-logo="dhl"></span><span data-logo="ups"></span></div></div>
+  <div class="card" data-info="mkt" hidden><b>Speaking to every market.</b> Translation and local offers.<div class="logos"><span data-logo="ebay"></span><span data-logo="google"></span><span data-logo="meta"></span></div></div>
+  <div class="card" data-info="fin" hidden><b>Moving money.</b> Spotting fraud and scoring risk.<div class="logos"><span data-logo="mastercard"></span></div></div>
+  <div class="card" data-info="srv" hidden><b>Helping customers.</b> Chat assistants answer first, people handle hard cases.<div class="logos"><span data-logo="klarna"></span><span data-logo="openai"></span></div></div>
+  <div class="card" data-info="ret" hidden><b>Running shops.</b> Cleaning product data and moving robots in warehouses.<div class="logos"><span data-logo="walmart"></span><span data-logo="amazon"></span></div></div>
+  <figure data-photo="maersk" class="small"></figure>
+  <p class="note">Routes on the globe are illustrations.</p>
+</section>
+
+<section class="slide wide" data-part="opportunity" data-scene="ambient" data-steps="3">
+  <p class="kicker">Opportunity · Real results</p>
+  <h2>What companies <em>report</em></h2>
+  <div class="grid4 cases">
+    <article class="card"><figure data-photo="walmart"></figure><span data-logo="walmart"></span><span class="num">850M+</span><p>pieces of product data created or improved. The CEO said it would have needed about 100× the staff.</p><small>Company statement, 2024</small></article>
+    <article class="card" data-step="1"><span class="art">💳</span><span data-logo="mastercard"></span><span class="num">+20%</span><p>better fraud detection on average with generative AI.</p><small>Company’s early modelling, 2024</small></article>
+    <article class="card" data-step="2"><span class="art">🤖</span><span data-logo="amazon"></span><span class="num">+10%</span><p>better robot travel efficiency in warehouses with the DeepFleet model.</p><small>Company statement, 2025</small></article>
+    <article class="card" data-step="3"><span class="art">🌐</span><span data-logo="ebay"></span><span class="num">+10.9%</span><p>more exports on the platform after better machine translation.</p><small>Study by economists (Brynjolfsson et al.)</small></article>
+  </div>
+  <p class="note">Company numbers are their own claims. The eBay result comes from an academic study.</p>
+</section>
+
+<section class="slide" data-part="opportunity" data-scene="routes">
+  <p class="kicker">Opportunity · Simulation</p>
+  <h2>Smart routes <em>pay off</em></h2>
+  <p><span data-logo="ups"></span> built its ORION route system to save about <b>100 million miles</b> and <b>10 million gallons</b> of fuel a year. It is route optimisation, a close relative of AI.</p>
+  <div class="row">
+    <button data-route="random" class="on">Unplanned route</button>
+    <button data-route="smart">Optimised route</button>
+    <button class="ghost" data-act="new">New stops</button>
+  </div>
+  <div class="stats">
+    <div><span id="r-dist">0</span><small>route length (blocks)</small></div>
+    <div><span id="r-save">0%</span><small>shorter than unplanned</small></div>
+  </div>
+  <figure data-photo="ups" class="small"></figure>
+  <p class="note">Live toy simulation. A clear task with a measurable goal works well.</p>
+</section>
+
+<section class="slide wide" data-part="opportunity" data-scene="ambient" data-steps="4">
+  <p class="kicker">Opportunity · A small business story</p>
+  <h2>A craft shop in <em>Tashkent</em> sells to the world</h2>
+  <div class="flow five">
+    <div class="node"><i>🏺</i><b>1 · Product</b><p>Hand-made ceramics from a small workshop</p></div>
+    <div class="node" data-step="1"><i>🌐</i><b>2 · Translate</b><p>AI writes the product page in several languages</p></div>
+    <div class="node" data-step="2"><i>🎯</i><b>3 · Find buyers</b><p>AI suggests which markets may like it</p></div>
+    <div class="node" data-step="3"><i>🛒</i><b>4 · Sell online</b><p>A global marketplace and a fraud-checked payment</p></div>
+    <div class="node key" data-step="4"><i>🤝</i><b>5 · Human touch</b><p>The owner checks quality and builds trust</p></div>
+  </div>
+  <div class="grid3">
+    <div class="card"><b>Before</b><p>Translators, agents and market research cost too much for a tiny firm.</p></div>
+    <div class="card"><b>Now possible</b><p>Many first steps become cheaper and faster.</p></div>
+    <div class="card accent"><b>Still needed</b><p>Delivery, customs rules, quality and honest checking.</p></div>
+  </div>
+  <p class="note">An invented example to show the idea.</p>
+</section>
+
+<!-- ========== FEAR ========== -->
+<section class="slide fear" data-part="fear" data-scene="fear" data-steps="3">
+  <p class="kicker">The Fear</p>
+  <h2>Will AI <em>take our jobs</em>?</h2>
+  <p class="lead">It can feel like something huge is reaching for our world.</p>
+  <div class="card" data-step="1"><span data-logo="imf"></span><b class="num mid">~40%</b> of jobs worldwide are <b>exposed</b> to AI (2024).</div>
+  <div class="card" data-step="2"><span data-logo="pew"></span><b class="num mid">52%</b> of US workers are <b>worried</b> about AI at work (2025).</div>
+  <div class="card accent" data-step="3"><b>But “exposed” does not mean “lost”.</b> Let us check the data.</div>
+</section>
+
+<section class="slide wide" data-part="fear" data-scene="ambient" data-steps="2">
+  <p class="kicker">The Fear · Data</p>
+  <h2>Who is <em>most exposed</em>?</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3><span data-logo="imf"></span> Jobs exposed to AI <small>% of employment</small></h3>
+      <div class="hbars" style="--max:100">
+        <div style="--v:60" data-tip="Advanced economies: about 60%"><small>Advanced economies</small><span><i></i></span><b>60%</b></div>
+        <div style="--v:40" data-tip="Emerging markets: about 40%"><small>Emerging markets</small><span><i></i></span><b>40%</b></div>
+        <div style="--v:26" data-tip="Low-income countries: about 26%"><small>Low-income countries</small><span><i></i></span><b>26%</b></div>
+      </div>
+      <p class="note">All kinds of AI. IMF, January 2024.</p>
+    </div>
+    <div class="card" data-step="1">
+      <h3><span data-logo="ilo"></span> Jobs exposed to generative AI <small>% of employment</small></h3>
+      <div class="hbars" style="--max:100">
+        <div style="--v:34" data-tip="High-income countries: 34%"><small>High-income countries</small><span><i></i></span><b>34%</b></div>
+        <div style="--v:25" data-tip="World average: about 25%"><small>World</small><span><i></i></span><b>25%</b></div>
+        <div style="--v:11" data-tip="Low-income countries: 11%"><small>Low-income countries</small><span><i></i></span><b>11%</b></div>
+      </div>
+      <p class="note">ILO and NASK, May 2025. Only 3.3% are in the highest exposure group.</p>
+    </div>
+  </div>
+  <div class="card accent" data-step="2"><b>Meaning:</b> the ILO expects most of these jobs to be <b>changed</b> rather than removed, because people are still needed.</div>
+</section>
+
+<section class="slide wide" data-part="fear" data-scene="ambient" data-steps="2">
+  <p class="kicker">The Fear · Two sides</p>
+  <h2>Jobs <em>lost</em> and jobs <em>created</em></h2>
+  <div class="grid2">
+    <div class="card">
+      <h3><span data-logo="wef"></span> Forecast to 2030 <small>million jobs</small></h3>
+      <div class="legend"><span><i class="c-up"></i>Gain</span><span><i class="c-down"></i>Loss</span></div>
+      <div class="diverge" style="--max:170">
+        <div class="up" style="--v:170" data-tip="170 million new jobs"><small>Created</small><span><i><b>+170</b></i></span></div>
+        <div class="down" style="--v:92" data-tip="92 million jobs displaced"><small>Displaced</small><span><i><b>−92</b></i></span></div>
+        <div class="up" style="--v:78" data-tip="Net result: 78 million more jobs"><small>Net change</small><span><i><b>+78</b></i></span></div>
+      </div>
+      <p class="note">All global trends, not only AI. Future of Jobs Report 2025.</p>
+    </div>
+    <div class="card" data-step="1">
+      <h3><span data-logo="pew"></span> How US workers feel <small>% of workers</small></h3>
+      <div class="hbars" style="--max:100">
+        <div style="--v:52"><small>Worried</small><span><i></i></span><b>52%</b></div>
+        <div style="--v:36"><small>Hopeful</small><span><i></i></span><b>36%</b></div>
+        <div style="--v:33"><small>Overwhelmed</small><span><i></i></span><b>33%</b></div>
+        <div style="--v:29"><small>Excited</small><span><i></i></span><b>29%</b></div>
+      </div>
+      <p class="note">Survey of 5,273 employed adults, October 2024. People could pick more than one feeling.</p>
+    </div>
+  </div>
+  <div class="card accent" data-step="2"><b>The real risk:</b> the new jobs are not always for the same people. <b>Training</b> decides who wins.</div>
+</section>
+
+<!-- ========== REALITY ========== -->
+<section class="slide wide" data-part="reality" data-scene="ambient" data-steps="4">
+  <p class="kicker">Reality Check · Timeline</p>
+  <h2>When plans met <em>reality</em></h2>
+  <ol class="tl">
+    <li><time>Feb 2024</time><span data-logo="klarna"></span><p><b>Big promise</b>AI assistant does the work of 700 service agents, the company says</p></li>
+    <li data-step="1"><time>May 2025</time><span data-logo="klarna"></span><p><b>Humans return</b>Hiring agents again; quality had suffered</p></li>
+    <li data-step="1"><time>2025</time><span data-logo="cba"></span><p><b>Reversal</b>45 job cuts linked to an AI voice bot are withdrawn</p></li>
+    <li data-step="2"><time>Jan 2026</time><span data-logo="meta"></span><p><b>Bold plan</b>Many teams to shrink by up to 60%, reports say</p></li>
+    <li data-step="2"><time>Apr 2026</time><span data-logo="uber"></span><p><b>Cost shock</b>Year’s AI coding budget reportedly used in 4 months</p></li>
+    <li data-step="3"><time>May 2026</time><span data-logo="microsoft"></span><p><b>Cutting back one tool</b>Many Claude Code licences reportedly cancelled</p></li>
+    <li data-step="3"><time>May 2026</time><span data-logo="meta"></span><p><b>Second wave off</b>About 10% laid off; November cuts called off</p></li>
+    <li data-step="4"><time>Aug 2026</time><span data-logo="hbr"></span><p><b>Warning</b>Early AI layoffs often failed to pay off</p></li>
+  </ol>
+  <p class="note">None of these companies stopped using AI. They changed <b>how much</b>, <b>how fast</b> or <b>which tool</b>.</p>
+</section>
+
+<section class="slide" data-part="reality" data-scene="meta" data-steps="3">
+  <p class="kicker">Reality Check · Case 1</p>
+  <h2><span data-logo="meta"></span> The <em>big plan</em></h2>
+  <ol class="steps">
+    <li data-step="1"><b>January 2026.</b> A plan for “AI-native” teams: many teams to shrink by up to 60% through layoffs and moves.</li>
+    <li data-step="2"><b>May 2026.</b> About 10% of staff laid off.</li>
+    <li data-step="3"><b>Same period.</b> The second wave, planned for November, was called off.</li>
+  </ol>
+  <p id="meta-cap" class="card">Press “Next” to run the timeline.</p>
+  <figure data-photo="meta" class="small"></figure>
+  <p class="note">Reuters investigation, as reported by The Pragmatic Engineer. The 60% and 10% figures measure different groups.</p>
+</section>
+
+<section class="slide" data-part="reality" data-scene="cost">
+  <p class="kicker">Reality Check · Case 2</p>
+  <h2>The <em>hidden cost</em></h2>
+  <p><span data-logo="uber"></span> reportedly used its 2026 AI coding budget in <b>4 months</b>. <span data-logo="microsoft"></span> reportedly cancelled many Claude Code licences (no official reason given).</p>
+  <label>AI tasks per day <output></output><input type="range" id="c-tasks" min="10" max="300" step="10" value="100"></label>
+  <label>Tokens per task (thousand) <output></output><input type="range" id="c-tok" min="20" max="600" step="20" value="200"></label>
+  <label>Tasks a human must check (%) <output></output><input type="range" id="c-rev" min="0" max="60" step="5" value="20"></label>
+  <div class="stats">
+    <div><span id="c-ai">$0</span><small>AI + checking, per month</small></div>
+    <div><span id="c-hu">$8,000</span><small>one employee, per month</small></div>
+  </div>
+  <p class="note">Assumed prices: $10 per million tokens, 10 minutes per check at $50/hour, 22 days. A teaching model, not company data.</p>
+</section>
+
+<section class="slide wide story" data-part="reality" data-scene="ambient" data-steps="4">
+  <p class="kicker">Reality Check · Animation</p>
+  <h2>Then <em>Harvard Business Review</em> spoke up</h2>
+  <div class="play">
+    <div class="gate a"><b>Replace people</b><small>fewer staff, faster, cheaper</small></div>
+    <div class="lanes">
+      <div class="lane"><div class="walker"><span data-logo="klarna"></span><em class="b2">Quality dropped</em><em class="b4">Hiring humans again · 2025</em></div></div>
+      <div class="lane"><div class="walker"><span data-logo="cba"></span><em class="b2">Calls still rising</em><em class="b4">Job cuts withdrawn · 2025</em></div></div>
+      <div class="lane"><div class="walker"><span data-logo="meta"></span><em class="b2">Staff pushback</em><em class="b4">November cuts off · 2026</em></div></div>
+    </div>
+    <div class="gate b"><b>Step back and rethink</b><small>people + AI together</small></div>
+  </div>
+  <div class="verdict">
+    <figure data-photo="baker"></figure>
+    <div class="paper">
+      <div class="logos"><span data-logo="harvard"></span><span data-logo="hbr"></span></div>
+      <p><b>January 2026:</b> many layoffs followed what AI <b>might</b> do, not what it had proven.</p>
+      <p><b>August 2026:</b> early AI-driven layoffs often <b>did not deliver</b> the expected returns. Redesign the work first.</p>
+    </div>
+  </div>
+  <p class="note">An illustration of the argument. HBR did not speak to these companies directly, and Klarna and CBA changed course before the August article. Klarna and others still use AI.</p>
+</section>
+
+<section class="slide" data-part="reality" data-scene="research" data-steps="2">
+  <p class="kicker">Reality Check · Evidence</p>
+  <h2>What <em>research</em> says</h2>
+  <div class="card" data-step="1"><span data-logo="gartner"></span> Survey of 350 executives at large firms using autonomous technology: about <b>80%</b> cut staff, but cutting was <b>not linked to higher return on investment</b>.<p class="quote">“Workforce reductions may create budget room, but they do not create return.” — Gartner</p></div>
+  <div class="card" data-step="2"><h3><span data-logo="mckinsey"></span> Use is wide, profit is not <small>2025</small></h3>
+    <div class="hbars" style="--max:100">
+      <div style="--v:88"><small>Use AI somewhere</small><span><i></i></span><b>88%</b></div>
+      <div style="--v:39"><small>See any profit effect</small><span><i></i></span><b>39%</b></div>
+    </div>
+  </div>
+  <p class="note">3D view: 100 companies; orange ones cut staff.</p>
+</section>
+
+<section class="slide" data-part="reality" data-scene="errors">
+  <p class="kicker">Reality Check · Why it fails</p>
+  <h2>Mistakes <em>need people</em></h2>
+  <p><span data-logo="klarna"></span> pushed AI customer service, then in 2025 began hiring human agents again. Its CEO said focusing too much on cost had lowered quality.</p>
+  <label>AI error rate (%) <output></output><input type="range" id="e-rate" min="0" max="50" step="5" value="20"></label>
+  <div class="row"><button data-act="check">Human check: OFF</button></div>
+  <div class="stats">
+    <div><span id="e-good">0</span><small>good results delivered</small></div>
+    <div><span id="e-bad">0</span><small>mistakes reaching customers</small></div>
+  </div>
+  <p class="note">Simulation. We assume a human catches 9 of 10 mistakes.</p>
+</section>
+
+<!-- ========== LIMITS ========== -->
+<section class="slide" data-part="limits" data-scene="lamp">
+  <p class="kicker">The Limits · A lesson from history</p>
+  <h2>The <em>light bulb</em> story</h2>
+  <p>In 1924, big bulb makers formed the <b>Phoebus cartel</b>. They agreed to limit bulb life to about <b>1,000 hours</b>, and fined members whose bulbs lasted longer.</p>
+  <div class="logos"><span data-logo="osram"></span><span data-logo="philips"></span><span data-logo="ge"></span></div>
+  <label>Hours of light <output></output><input type="range" id="l-hours" min="0" max="2000" step="50" value="0"></label>
+  <div class="row"><button data-act="burn">▶ Run the clock</button></div>
+  <div class="stats">
+    <div><span id="l-a">On</span><small>1926 average bulb: about 1,800 h</small></div>
+    <div><span id="l-b">On</span><small>cartel standard: 1,000 h</small></div>
+  </div>
+  <p class="note">GE took part through related companies. Today’s LED bulbs are commonly rated for 15,000 hours or more.</p>
+</section>
+
+<section class="slide wide" data-part="limits" data-scene="ambient" data-steps="3">
+  <p class="kicker">The Limits · Timeline</p>
+  <h2>From a long-lasting lamp to a <em>planned limit</em></h2>
+  <ol class="tl six">
+    <li><time>1879</time><p><b>Edison</b>A practical carbon-filament lamp</p></li>
+    <li><time>1901</time><p><b>Centennial Light</b>Switched on in Livermore; famous for still glowing</p></li>
+    <li data-step="1"><time>1924</time><p><b>Cartel formed</b>Makers meet in Geneva</p></li>
+    <li data-step="1"><time>1926–33</time><p><b>Life falls</b>Average reportedly drops from 1,800 to 1,200 h</p></li>
+    <li data-step="2"><time>1939</time><p><b>Collapse</b>The cartel breaks up around the Second World War</p></li>
+    <li data-step="3"><time>Today</time><p><b>LED</b>Long life again, thanks to new technology and competition</p></li>
+  </ol>
+  <div class="grid4 photos">
+    <figure data-photo="edison"></figure>
+    <figure data-photo="centennial"></figure>
+    <div class="card" data-step="2"><h3>Bulb life <small>hours</small></h3>
+      <div class="hbars short" style="--max:2000">
+        <div style="--v:1800"><small>1926</small><span><i></i></span><b>1,800</b></div>
+        <div style="--v:1200"><small>1933</small><span><i></i></span><b>1,200</b></div>
+        <div style="--v:1000"><small>Rule</small><span><i></i></span><b>1,000</b></div>
+      </div>
+    </div>
+    <figure data-photo="led" data-step="3"></figure>
+  </div>
+</section>
+
+<section class="slide" data-part="limits" data-scene="limits" data-steps="2">
+  <p class="kicker">The Limits · Our question</p>
+  <h2>Could AI be <em>limited</em> too?</h2>
+  <p>AI is already sold in levels. Try it:</p>
+  <div class="row">
+    <button data-plan="5" class="on">Free</button>
+    <button data-plan="12">Paid</button>
+    <button data-plan="30">Premium</button>
+  </div>
+  <div class="row">
+    <button data-act="ask">Ask AI a question</button>
+    <button class="ghost" data-act="day">New day</button>
+  </div>
+  <p id="q-status" class="card"></p>
+  <div class="card" data-step="1"><span data-logo="openai"></span> 2026: ads tested in ChatGPT’s <b>Free</b> and low-cost <b>Go</b> plans in the US. Higher paid plans have none.</div>
+  <div class="card" data-step="2"><span data-logo="github"></span> June 2026: GitHub Copilot moved to <b>usage-based billing</b>: heavier use draws more credits.</div>
+  <p class="note">The numbers of questions in the simulation are invented.</p>
+</section>
+
+<section class="slide wide" data-part="limits" data-scene="ambient" data-steps="2">
+  <p class="kicker">The Limits · Analysis</p>
+  <h2>Cheaper answers, <em>hungrier machines</em></h2>
+  <div class="grid3 tall">
+    <div class="card big"><span data-logo="stanford"></span>
+      <p>Price of an answer at the same quality level <small>per million tokens</small></p>
+      <span class="num">$20 → $0.07</span>
+      <p><b>About 280× cheaper</b> between Nov 2022 and Oct 2024.</p>
+    </div>
+    <div class="card" data-step="1">
+      <h3><span data-logo="iea"></span> Data-centre electricity <small>TWh a year</small></h3>
+      <div class="vbars" style="--max:1000">
+        <div style="--v:415" data-tip="2024: about 415 TWh"><span><i><b>415</b></i></span><small>2024</small></div>
+        <div style="--v:945" class="forecast" data-tip="2030: about 945 TWh (projection)"><span><i><b>945</b></i></span><small>2030 forecast</small></div>
+      </div>
+    </div>
+    <figure data-photo="microsoft"></figure>
+  </div>
+  <div class="card accent" data-step="2"><b>Two forces pull in opposite directions:</b> technology makes each answer cheaper, while chips, power and growing demand cost money. A limit today usually has a visible cost behind it. That is <b>not proof of a cartel</b>.</div>
+</section>
+
+<section class="slide wide" data-part="limits" data-scene="ambient" data-steps="3">
+  <p class="kicker">The Limits · Our hypotheses</p>
+  <h2>Three <em>possible futures</em></h2>
+  <div class="grid3 hypo">
+    <article class="card" data-step="1"><i>🔒</i><h3>A · Pay for more</h3><p>The best AI sits behind higher prices and usage limits.</p>
+      <dl><dt>Signals for</dt><dd>Paid levels, ads, usage billing</dd><dt>Signals against</dt><dd>Strong competition, falling prices</dd><dt>Watch</dt><dd>Do free limits shrink?</dd></dl></article>
+    <article class="card" data-step="2"><i>🌊</i><h3>B · Cheap for all</h3><p>Good AI becomes as common as the internet.</p>
+      <dl><dt>Signals for</dt><dd>280× cheaper answers, downloadable models</dd><dt>Signals against</dt><dd>Power and chip costs</dd><dt>Watch</dt><dd>Can small firms afford it?</dd></dl></article>
+    <article class="card" data-step="3"><i>⚖️</i><h3>C · Ruled like a utility</h3><p>Governments set rules on safety, fairness and access.</p>
+      <dl><dt>Signals for</dt><dd>EU AI Act, national AI strategies</dd><dt>Signals against</dt><dd>Countries disagree</dd><dt>Watch</dt><dd>New competition cases and laws</dd></dl></article>
+  </div>
+  <div class="card accent" data-step="3"><b>Our guess:</b> a mix. Basic AI gets cheap, the strongest AI stays paid. <b>Business lesson:</b> do not depend on only one supplier.</div>
+</section>
+
+<!-- ========== FUTURE ========== -->
+<section class="slide" data-part="future" data-scene="teams">
+  <p class="kicker">The Future · Two strategies</p>
+  <h2>Replace or <em>redesign</em>?</h2>
+  <label>Month <output></output><input type="range" id="t-month" min="0" max="12" step="1" value="0"></label>
+  <div class="row"><button data-act="play">▶ Play one year</button></div>
+  <div class="stats">
+    <div class="bad"><span id="t-a">100</span><small>Replace: output index</small></div>
+    <div class="good"><span id="t-b">100</span><small>Redesign: output index</small></div>
+  </div>
+  <ul class="steps">
+    <li><b>Replace:</b> cut people first, lose knowledge, then repair.</li>
+    <li><b>Redesign:</b> give AI the tasks, train people, check quality.</li>
+  </ul>
+  <p class="note">A scenario to explain the idea. These curves are not research results.</p>
+</section>
+
+<section class="slide wide" data-part="future" data-scene="ambient" data-steps="3">
+  <p class="kicker">The Future · Strategy map</p>
+  <h2>Opportunities, risks and <em>actions</em></h2>
+  <div class="matrix">
+    <div class="card good"><h3>✅ Opportunities</h3><ul><li>New export markets</li><li>Lower cost of routine work</li><li>Faster decisions</li></ul></div>
+    <div class="card bad" data-step="1"><h3>⚠️ Risks</h3><ul><li>Wrong answers and data leaks</li><li>Lost skills after fast layoffs</li><li>Dependence on a few suppliers</li></ul></div>
+    <div class="card" data-step="2"><h3>🏢 Companies should</h3><ul><li>Test on one task and measure</li><li>Count the full cost, including checking</li><li>Keep a backup supplier</li></ul></div>
+    <div class="card" data-step="3"><h3>🎓 Students and workers should</h3><ul><li>Learn to use AI tools</li><li>Learn to check them</li><li>Grow languages, judgement and teamwork</li></ul></div>
+  </div>
+</section>
+
+<section class="slide" data-part="future" data-scene="world">
+  <p class="kicker">The Future · Rules</p>
+  <h2>Rules and <em>strategies</em></h2>
+  <div class="row tabs">
+    <button data-key="uz" class="on">Uzbekistan</button>
+    <button data-key="eu">European Union</button>
+    <button data-key="us">Global firms</button>
+  </div>
+  <div class="card" data-info="uz"><span data-logo="uz"></span> <b>AI Strategy to 2030</b> (approved October 2024).<ul class="steps"><li>Top 50 in AI development readiness</li><li>$1.5 billion in AI-based software and services</li></ul></div>
+  <div class="card" data-info="eu" hidden><span data-logo="eu"></span> <b>EU AI Act:</b> rules by level of risk.
+    <ul class="steps"><li><b>Aug 2024</b> in force</li><li><b>Feb 2025</b> some uses banned</li><li><b>Aug 2025</b> rules for general-purpose models</li><li><b>Dec 2027</b> many high-risk systems (delayed in 2026)</li><li><b>Aug 2028</b> high-risk AI inside products</li></ul></div>
+  <div class="card" data-info="us" hidden><b>One company, many laws.</b> A firm working across borders must follow each market’s rules on data, hiring and AI.<div class="logos"><span data-logo="microsoft"></span><span data-logo="google"></span><span data-logo="meta"></span></div></div>
+  <p class="card accent"><b>For Uzbekistan:</b> learn from others’ mistakes. Train people to work with AI instead of racing to replace them.</p>
+</section>
+
+<section class="slide wide" data-part="future" data-scene="ambient" data-steps="3">
+  <p class="kicker">The Future · Timeline</p>
+  <h2>What may come <em>next</em></h2>
+  <ol class="tl five">
+    <li><time>2026</time><p><b>Today</b>Wide use, but profit is still uneven</p></li>
+    <li data-step="1"><time>2027</time><span data-logo="eu"></span><p><b>Law</b>EU duties for many high-risk systems apply (December)</p></li>
+    <li data-step="2"><time>2030</time><span data-logo="wef"></span><p><b>Jobs forecast</b>+170M created, −92M displaced (all trends)</p></li>
+    <li data-step="2"><time>2030</time><span data-logo="uz"></span><p><b>Uzbekistan goal</b>Top 50 and $1.5 billion in AI products</p></li>
+    <li data-step="3"><time>2040</time><span data-logo="wto"></span><p><b>Trade scenario</b>World trade up to 34–37% higher</p></li>
+  </ol>
+  <p class="note">Plans and forecasts can change. The EU date is law; the others are goals and projections.</p>
+</section>
+
+<section class="slide" data-part="future" data-scene="final" data-steps="3">
+  <p class="kicker">Final answer</p>
+  <h2>AI is a <em>tool</em>. People decide what it becomes.</h2>
+  <ul class="steps">
+    <li data-step="1"><b>Start from tasks,</b> not from headcount targets.</li>
+    <li data-step="2"><b>Measure first:</b> test, count the full cost, then grow.</li>
+    <li data-step="3"><b>Keep people in the loop,</b> invest in skills and avoid dependence.</li>
+  </ul>
+  <p id="final-poll" class="card"></p>
+  <p class="lead">Has your answer changed? Questions?</p>
+</section>
+
+<section class="slide wide sources" data-part="end" data-scene="ambient">
+  <p class="kicker">Sources</p>
+  <h2>Where the facts come from</h2>
+  <div class="columns">
+    <ul>
+      <li><a href="https://www.wto.org/english/news_e/news25_e/wtr_15sep25_e.htm" target="_blank" rel="noopener">WTO: World Trade Report 2025</a></li>
+      <li><a href="https://hai.stanford.edu/ai-index/2026-ai-index-report/economy" target="_blank" rel="noopener">Stanford AI Index 2026: Economy</a></li>
+      <li><a href="https://hai.stanford.edu/ai-index/2025-ai-index-report" target="_blank" rel="noopener">Stanford AI Index 2025</a></li>
+      <li><a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-2025" target="_blank" rel="noopener">McKinsey: The state of AI in 2025</a></li>
+      <li><a href="https://www.imf.org/en/blogs/articles/2024/01/14/ai-will-transform-the-global-economy-lets-make-sure-it-benefits-humanity" target="_blank" rel="noopener">IMF: AI will transform the global economy (2024)</a></li>
+      <li><a href="https://www.ilo.org/resource/news/one-four-jobs-risk-being-transformed-genai-new-ilo%E2%80%93nask-global-index-shows" target="_blank" rel="noopener">ILO–NASK index on generative AI (2025)</a></li>
+      <li><a href="https://www.weforum.org/press/2025/01/future-of-jobs-report-2025-78-million-new-job-opportunities-by-2030-but-urgent-upskilling-needed-to-prepare-workforces/" target="_blank" rel="noopener">WEF: Future of Jobs Report 2025</a></li>
+      <li><a href="https://www.pewresearch.org/social-trends/2025/02/25/u-s-workers-are-more-worried-than-hopeful-about-future-ai-use-in-the-workplace/" target="_blank" rel="noopener">Pew: US workers and AI (2025)</a></li>
+      <li><a href="https://www.retaildive.com/news/walmart-generative-ai-product-data-points/724782" target="_blank" rel="noopener">Retail Dive: Walmart and generative AI (2024)</a></li>
+      <li><a href="https://newsroom.mastercard.com/news/press/2024/february/mastercard-supercharges-consumer-protection-with-gen-ai" target="_blank" rel="noopener">Mastercard press release (2024)</a></li>
+      <li><a href="https://www.aboutamazon.com/news/operations/amazon-million-robots-ai-foundation-model" target="_blank" rel="noopener">Amazon: DeepFleet (2025)</a></li>
+      <li><a href="https://www.nber.org/digest/nov18/ai-improves-translation-facilitates-international-trade" target="_blank" rel="noopener">NBER: AI translation and trade (eBay study)</a></li>
+      <li><a href="https://www.klover.ai/ups-ai-strategy-analysis-of-dominance-in-logistics-ai/" target="_blank" rel="noopener">Klover.ai: UPS ORION (secondary source)</a></li>
+      <li><a href="https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/" target="_blank" rel="noopener">Klarna press release (Feb 2024)</a></li>
+    </ul>
+    <ul>
+      <li><a href="https://www.bloomberg.com/news/articles/2025-05-08/klarna-turns-from-ai-to-real-person-customer-service" target="_blank" rel="noopener">Bloomberg: Klarna returns to people (2025)</a></li>
+      <li><a href="https://www.itpro.com/business/business-strategy/australias-biggest-bank-cut-staff-for-ai-then-it-backtracked-and-its-one-of-many-scrapping-plans-for-automated-customer-support-teams" target="_blank" rel="noopener">ITPro: Commonwealth Bank reversal</a></li>
+      <li><a href="https://blog.pragmaticengineer.com/the-pulse-meta-wanted-to-reduce-teams-by-60-because-of-ai/" target="_blank" rel="noopener">The Pragmatic Engineer: Meta’s plan (2026)</a></li>
+      <li><a href="https://fortune.com/2026/05/22/microsoft-ai-cost-problem-tokens-agents/" target="_blank" rel="noopener">Fortune: Microsoft, Uber and AI costs (2026)</a></li>
+      <li><a href="https://www.siliconrepublic.com/business/ai-layoffs-returns-company-report-gartner-working-life" target="_blank" rel="noopener">Silicon Republic: Gartner survey (2026)</a></li>
+      <li><a href="https://hbr.org/2026/01/companies-are-laying-off-workers-because-of-ais-potential-not-its-performance" target="_blank" rel="noopener">HBR, January 2026</a></li>
+      <li><a href="https://hbr.org/2026/08/ai-transformation-requires-redesigning-work-not-cutting-roles" target="_blank" rel="noopener">HBR, August 2026</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Phoebus_cartel" target="_blank" rel="noopener">Wikipedia: Phoebus cartel</a></li>
+      <li><a href="https://spectrum.ieee.org/the-great-lightbulb-conspiracy" target="_blank" rel="noopener">IEEE Spectrum: The great lightbulb conspiracy</a></li>
+      <li><a href="https://www.techcrunch.com/2026/02/09/chatgpt-rolls-out-ads/" target="_blank" rel="noopener">TechCrunch: ads in ChatGPT (2026)</a></li>
+      <li><a href="https://github.blog/news-insights/company-news/github-copilot-is-moving-to-usage-based-billing/" target="_blank" rel="noopener">GitHub: usage-based billing (2026)</a></li>
+      <li><a href="https://www.iea.org/reports/energy-and-ai/executive-summary" target="_blank" rel="noopener">IEA: Energy and AI</a></li>
+      <li><a href="https://usercentrics.com/knowledge-hub/eu-ai-act-high-risk-delay-article-50-transparency-consent/" target="_blank" rel="noopener">Usercentrics: EU AI Act delay</a></li>
+      <li><a href="https://lex.uz/docs/7159258" target="_blank" rel="noopener">Lex.uz: Uzbekistan AI Strategy to 2030</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide wide sources" data-part="end" data-scene="ambient">
+  <p class="kicker">Credits</p>
+  <h2>Photos and logos</h2>
+  <ul id="credits"></ul>
+  <p class="note">Photos and logo files come from Wikimedia Commons. All logos are trademarks of their owners and are used only to identify the organisations. This is a student presentation, not connected to or endorsed by them. Earth textures come from the three.js example files.</p>
+  <h1>Thank you!</h1>
+</section>
+
+</main>
+
+<nav id="nav">
+  <button id="prev" aria-label="Previous">← Back</button>
+  <span id="count"></span>
+  <button id="next" aria-label="Next">Next →</button>
+  <button id="full" aria-label="Full screen">⛶</button>
+</nav>
+
+<script src="js/assets.js"></script>
+<script src="js/deck.js"></script>
+<script src="js/models.js"></script>
+<script src="js/scenes.js"></script>
+<script type="module">
+  try {
+    const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+    window.Stage.start(THREE);
+  } catch (err) {
+    console.error(err);
+    document.getElementById('notice').hidden = false;
+  }
+</script>
+</body>
+</html>
