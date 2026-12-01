@@ -210,6 +210,18 @@ ul, ol { list-style:none; }
 .matrix ul { margin-top:.5em; display:grid; gap:.3em; font-size:.9em; }
 .matrix li::before { content:"▸ "; color:var(--accent); }
 
+/* ---------- strategies and comparison table ---------- */
+.stack { display:flex; flex-direction:column; justify-content:space-between; gap:.6em; }
+.stack .card { flex:1; }
+.compare { width:100%; border-collapse:separate; border-spacing:0 .4em; table-layout:fixed; }
+.compare th, .compare td { padding:.65em .9em; text-align:left; vertical-align:middle; font-size:.88em; }
+.compare thead th { font:700 1.2em var(--display); color:var(--accent); padding-bottom:.2em; }
+.compare thead th:first-child { width:19%; }
+.compare tbody th { color:var(--dim); font-weight:600; }
+.compare tbody th, .compare td { background:var(--panel); border-block:1px solid var(--line); }
+.compare tbody th { border-radius:12px 0 0 12px; border-left:4px solid var(--accent); }
+.compare td:last-child { border-radius:0 12px 12px 0; background:color-mix(in srgb, var(--accent) 15%, var(--panel)); font-weight:600; }
+
 /* ---------- Harvard story animation ---------- */
 .play { display:grid; grid-template-columns:11em minmax(0,1fr) 11em; gap:1em; }
 .gate { display:flex; flex-direction:column; justify-content:center; text-align:center; border-radius:18px; padding:.8em; border:2px dashed; transition:box-shadow .6s, opacity .6s; }
@@ -246,8 +258,8 @@ ul, ol { list-style:none; }
 /* ---------- sources ---------- */
 .sources { justify-content:flex-start; }
 .sources a { color:var(--ink); text-underline-offset:3px; }
-.columns { display:grid; grid-template-columns:1fr 1fr; gap:2em; }
-.sources li { font-size:.76em; border-left:2px solid var(--accent); padding-left:.7em; margin-bottom:.42em; }
+.columns { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1.4em; }
+.sources li { font-size:.72em; border-left:2px solid var(--accent); padding-left:.7em; margin-bottom:.4em; }
 #credits { columns:2; column-gap:2em; }
 #credits li { break-inside:avoid; }
 .sources h1 { font-size:3em; background:linear-gradient(95deg, #4cc9ff, #4be3a0); -webkit-background-clip:text; background-clip:text; color:transparent; }
@@ -280,6 +292,8 @@ ul, ol { list-style:none; }
   .layer { grid-template-columns:1fr; margin:0 !important; }
   .play { grid-template-columns:1fr; } .walker em { display:none; }
   #credits { columns:1; }
+  .compare th, .compare td { font-size:.7em; padding:.4em; }
+  .compare thead th { font-size:.8em; }
   #parts { max-width:96vw; overflow-x:auto; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration:0s !important; animation-duration:.01s !important; animation-iteration-count:1 !important; } }

@@ -41,7 +41,12 @@
     ge: ['General Electric', C + 'f/ff/General_Electric_logo.svg'],
     eu: ['European Union', C + 'b/b7/Flag_of_Europe.svg'],
     uz: ['Uzbekistan', C + '8/84/Flag_of_Uzbekistan.svg'],
-    cba: ['Commonwealth Bank', null]
+    cba: ['Commonwealth Bank', null],
+    apple: ['Apple', C + 'f/fa/Apple_logo_black.svg'],
+    samsung: ['Samsung', C + 'b/b4/Samsung_wordmark.svg'],
+    it: ['Italy', C + '0/03/Flag_of_Italy.svg'],
+    fr: ['France', C + 'c/c3/Flag_of_France.svg'],
+    usa: ['United States', C + 'a/a4/Flag_of_the_United_States.svg']
   };
 
   // [image, description, author, licence, Commons file name]
@@ -56,7 +61,9 @@
     baker: [T + '5/5e/Baker_Library%2C_Harvard_Business_School%2C_Allston_MA.jpg/960px-Baker_Library%2C_Harvard_Business_School%2C_Allston_MA.jpg', 'Harvard Business School, Baker Library', 'John Phelan', 'CC BY 3.0', 'Baker_Library,_Harvard_Business_School,_Allston_MA.jpg'],
     centennial: [T + 'a/a1/Livermore_Centennial_Light_Bulb.jpg/960px-Livermore_Centennial_Light_Bulb.jpg', 'Centennial Light, Livermore', 'LPS.1', 'CC0', 'Livermore_Centennial_Light_Bulb.jpg'],
     edison: [C + '2/27/Edison_carbon_filament_light_bulb_%28cropped%29.jpg', 'Edison carbon-filament bulb', 'Joseph E. Hinds', 'Public domain', 'Edison_carbon_filament_light_bulb_(cropped).jpg'],
-    led: [T + '7/76/LED_bulbs.jpg/960px-LED_bulbs.jpg', 'Modern LED bulbs', 'Geoffrey Landis', 'CC BY 3.0', 'LED_bulbs.jpg']
+    led: [T + '7/76/LED_bulbs.jpg/960px-LED_bulbs.jpg', 'Modern LED bulbs', 'Geoffrey Landis', 'CC BY 3.0', 'LED_bulbs.jpg'],
+    iphone: [T + 'a/ae/IPhone_6_display_removed_1.jpg/960px-IPhone_6_display_removed_1.jpg', 'Inside an iPhone 6', 'Johannes Maximilian', 'CC BY-SA 4.0', 'IPhone_6_display_removed_1.jpg'],
+    applestore: [T + '0/0c/Apple_store_fifth_avenue.jpg/960px-Apple_store_fifth_avenue.jpg', 'Apple Store, Fifth Avenue', 'Ed Uthman, MD', 'CC BY-SA 2.5', 'Apple_store_fifth_avenue.jpg']
   };
 
   // A logo on a white chip; the company name is shown if the image cannot load.

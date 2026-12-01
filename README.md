@@ -1,8 +1,8 @@
 # Artificial Intelligence and the Future of International Business
 
-A web slide show (34 slides) with 3D scenes, animations, simulations, charts and timelines.
+A web slide show (39 slides) with 3D scenes, animations, simulations, charts and timelines.
 
-**Topics:** AI as a tool · benefits for international business · fear of job loss · companies that changed course · research findings · the light-bulb cartel lesson · hypotheses about AI limits · rules and the future.
+**Topics:** AI as a tool · benefits for international business · fear of job loss · companies that changed course · research findings · the light-bulb cartel · the iPhone slowdown · why AI will be limited too · rules and the future.
 
 ## Controls
 

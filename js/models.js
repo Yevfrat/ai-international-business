@@ -247,11 +247,79 @@ window.makeModels = THREE => {
     };
     return g;
   }
+  // ---------- smartphone with a live screen ----------
+  function roundedShape(w, h, r) {
+    const s = new THREE.Shape(), x = w / 2, y = h / 2;
+    s.moveTo(-x + r, -y); s.lineTo(x - r, -y); s.quadraticCurveTo(x, -y, x, -y + r);
+    s.lineTo(x, y - r); s.quadraticCurveTo(x, y, x - r, y); s.lineTo(-x + r, y);
+    s.quadraticCurveTo(-x, y, -x, y - r); s.lineTo(-x, -y + r); s.quadraticCurveTo(-x, -y, -x + r, -y);
+    return s;
+  }
+  function slab(w, h, r, depth, bevel, material) {
+    const geo = new THREE.ExtrudeGeometry(roundedShape(w, h, r), { depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 4, curveSegments: 16 });
+    geo.center();
+    return new THREE.Mesh(geo, material);
+  }
+  function phone() {
+    const frame = mat(0x9aa0b0, { metalness: .95, roughness: .26, envMapIntensity: 1.4 });
+    const dark = mat(0x05060a, { metalness: .3, roughness: .15, envMapIntensity: .8 });
+    const g = group(slab(2.04, 4.24, .34, .15, .05, frame));
+    const front = slab(2.0, 4.2, .32, .02, .008, dark); front.position.z = .122;
+    g.add(front);
+    const canvas = document.createElement('canvas');
+    canvas.width = 512; canvas.height = 1100;
+    const picture = new THREE.CanvasTexture(canvas);
+    picture.colorSpace = THREE.SRGBColorSpace;
+    picture.anisotropy = 8;
+    const screen = new THREE.Mesh(new THREE.PlaneGeometry(1.88, 4.04), new THREE.MeshBasicMaterial({ map: picture, transparent: true, toneMapped: false }));
+    screen.position.z = .147;
+    const island = capsule(.075, .34, dark, 0, 1.82, .152);
+    island.rotation.z = Math.PI / 2; island.scale.z = .15;
+    g.add(screen, island);
+    // camera block on the back, and side buttons
+    const block = slab(.95, .95, .22, .03, .025, frame); block.position.set(-.42, 1.45, -.15);
+    g.add(block);
+    for (const [x, y] of [[-.62, 1.66], [-.62, 1.24], [-.22, 1.45]]) {
+      const ring = cyl(.17, .17, .09, frame, x, y, -.2), glass = cyl(.12, .12, .1, dark, x, y, -.21);
+      ring.rotation.x = glass.rotation.x = Math.PI / 2;
+      g.add(ring, glass);
+    }
+    g.add(box(.05, .5, .1, frame, 1.09, .8, 0), box(.05, .32, .1, frame, -1.09, 1.05, 0), box(.05, .32, .1, frame, -1.09, .62, 0));
+
+    // speed and battery in percent
+    g.userData.draw = (speed, health, warn) => {
+      const c = canvas.getContext('2d'), good = speed >= 90 ? '#4be3a0' : speed >= 70 ? '#ffc24a' : '#ff6b5e';
+      c.clearRect(0, 0, 512, 1100);
+      const back = c.createLinearGradient(0, 0, 0, 1100);
+      back.addColorStop(0, '#1b2b63'); back.addColorStop(1, '#070b1c');
+      c.fillStyle = back; c.beginPath(); c.roundRect(0, 0, 512, 1100, 70); c.fill();
+      c.textAlign = 'center'; c.fillStyle = '#a8b6da'; c.font = '600 40px Inter, Segoe UI, sans-serif';
+      c.fillText('PHONE SPEED', 256, 215);
+      c.lineWidth = 38; c.lineCap = 'round';
+      c.strokeStyle = 'rgba(255,255,255,.12)'; c.beginPath(); c.arc(256, 450, 165, Math.PI * .75, Math.PI * 2.25); c.stroke();
+      c.strokeStyle = good; c.beginPath(); c.arc(256, 450, 165, Math.PI * .75, Math.PI * (.75 + 1.5 * speed / 100)); c.stroke();
+      c.fillStyle = '#fff'; c.font = '700 112px Space Grotesk, Segoe UI, sans-serif';
+      c.fillText(speed + '%', 256, 488);
+      c.fillStyle = '#a8b6da'; c.font = '600 40px Inter, Segoe UI, sans-serif';
+      c.fillText('BATTERY HEALTH', 256, 740);
+      c.strokeStyle = '#e8eeff'; c.lineWidth = 8; c.beginPath(); c.roundRect(96, 780, 300, 120, 26); c.stroke();
+      c.fillStyle = '#e8eeff'; c.fillRect(408, 815, 18, 50);
+      c.fillStyle = health >= 85 ? '#4be3a0' : health >= 75 ? '#ffc24a' : '#ff6b5e';
+      c.beginPath(); c.roundRect(112, 796, 268 * health / 100, 88, 16); c.fill();
+      c.fillStyle = '#fff'; c.font = '700 58px Space Grotesk, Segoe UI, sans-serif';
+      c.fillText(health + '%', 256, 968);
+      if (warn) { c.fillStyle = '#ff6b5e'; c.font = '700 38px Inter, Segoe UI, sans-serif'; c.fillText('⚠ May shut down', 256, 1040); }
+      picture.needsUpdate = true;
+    };
+    g.userData.draw(100, 100, false);
+    return g;
+  }
+
   function padlock() {
     const gold = mat(0xffc24a, { metalness: .9, roughness: .25, envMapIntensity: 1.4 });
     const shackle = mesh(new THREE.TorusGeometry(.36, .1, 14, 40, Math.PI), gold, 0, .42, 0);
     return group(box(1.05, .82, .36, gold, 0, 0, 0), shackle, ball(.12, 0x2a1a05, 0, .06, .19), box(.08, .24, .06, 0x2a1a05, 0, -.11, .19));
   }
 
-  return { THREE, mat, mesh, box, ball, cyl, torus, group, glow, rod, person, robot, truck, building, coin, globe, arc, latLon, hand, aiHead, bulb, padlock };
+  return { THREE, mat, mesh, box, ball, cyl, torus, group, glow, rod, person, robot, truck, building, coin, globe, arc, latLon, hand, aiHead, bulb, phone, padlock };
 };

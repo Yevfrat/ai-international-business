@@ -364,6 +364,84 @@
       } };
     },
 
+    // A phone whose speed drops with a worn battery when power management is on.
+    phone(M) {
+      const g = M.group(), phone = M.phone(), pivot = M.group(phone);
+      pivot.position.y = 2.05;
+      const halo = M.glow(0x6a8dff, 7, .22); halo.position.set(0, 2, -1.5);
+      g.add(halo, pivot, M.cyl(2.2, 2.4, .16, 0x1c1a24, 0, -.35, 0, { metalness: .7, roughness: .3 }));
+      let managed = true, turn = 0;
+      const manage = $('[data-act=manage]');
+      const show = () => {
+        if (!health) return;
+        const h = health.get(), worn = h < 85;
+        const speed = managed && worn ? Math.round(100 - (85 - h) * 1.8) : 100;
+        const risk = !managed && h < 80;
+        phone.userData.draw(speed, h, risk);
+        $('#p-speed').textContent = speed + '%';
+        $('#p-speed').style.color = speed < 90 ? '#ff6b5e' : '';
+        $('#p-risk').textContent = risk ? 'High' : 'Low';
+        $('#p-risk').style.color = risk ? '#ff6b5e' : '#4be3a0';
+      };
+      let health;
+      health = sliderValue('#p-health', show);
+      show();
+      manage.addEventListener('click', () => {
+        managed = !managed;
+        manage.textContent = 'Slowdown update: ' + (managed ? 'ON' : 'OFF');
+        manage.classList.toggle('on', managed);
+        show();
+      });
+      $('[data-act=battery]').addEventListener('click', () => { health.set(100); turn = Math.PI * 2; });
+      return { group: g, view: [0, 2.4, 8.4, 1.8], enter() { health.set(100); }, update(t, dt) {
+        turn = lerp(turn, 0, Math.min(1, dt * 2.5)); // one spin after a new battery
+        pivot.rotation.set(0, Math.sin(t * .55) * .42 + turn, 0);
+        pivot.position.y = 2.05 + Math.sin(t * 1.2) * .06;
+      } };
+    },
+
+    // Lamp, phone and AI side by side: each one receives a limit.
+    compare(M) {
+      const T = M.THREE, g = M.group(), X = [-2.55, 0, 2.55];
+      const bulb = M.bulb(); bulb.scale.setScalar(.58); bulb.position.set(X[0], .5, 0);
+      const phone = M.phone(); phone.scale.setScalar(.55); phone.position.set(X[1], 1.2, 0);
+      const coreMat = M.mat(0x3a2a08, { emissive: 0xffb52e, emissiveIntensity: 1.4, metalness: .6, roughness: .3 });
+      const core = M.mesh(new T.IcosahedronGeometry(.62, 1), coreMat, X[2], 1.2, 0);
+      const shell = M.mesh(new T.IcosahedronGeometry(.95, 1), new T.MeshBasicMaterial({ color: 0xffd27a, wireframe: true, transparent: true, opacity: .4 }), X[2], 1.2, 0);
+      const halo = M.glow(0xffb52e, 3.2, .45); halo.position.set(X[2], 1.2, -.5);
+      const locks = X.map(x => { const l = M.padlock(); l.position.set(x, -.02, 1.2); l.scale.setScalar(.001); g.add(l); return l; });
+      const rings = X.map(x => { const r = M.torus(1.05, .035, 0x3b4668, x, -.12, 0, { emissive: 0x000000 }); r.rotation.x = Math.PI / 2; g.add(r, M.cyl(1.05, 1.15, .18, 0x161b2e, x, -.24, 0, { metalness: .7, roughness: .35 })); return r; });
+      // a line that joins the three: the shared pattern
+      const link = M.box(X[2] - X[0], .06, .06, 0xff5d6c, 0, -.12, 1.25, { emissive: 0xff3b52, emissiveIntensity: 1.6 });
+      g.add(bulb, phone, core, shell, halo, link);
+      const labels = [
+        ...['Lamp · 1924', 'iPhone · 2017', 'AI · 2026'].map((text, i) => ({ text, pos: [X[i], -.75, 1] })),
+        ...['Fewer hours', 'Lower speed', 'Daily limit'].map((text, i) => ({ text, pos: [X[i], 2.85, 0], from: i + 1 }))];
+      let step = 0, speed = 100, drawn = -1;
+      return { group: g, labels, view: [0, 2.2, 9.6, 1.05], fit: .9, enter() { speed = 100; drawn = -1; },
+        step(n) { step = n; },
+        update(t, dt) {
+          const k = Math.min(1, dt * 2.5);
+          const flicker = step >= 1 ? (.3 + (Math.sin(t * 31) * Math.sin(t * 13) > .2 ? .18 : 0)) : 1;
+          bulb.userData.shine(flicker);
+          bulb.rotation.y = Math.sin(t * .6) * .3;
+          speed = lerp(speed, step >= 2 ? 55 : 100, k);
+          if (Math.round(speed) !== drawn) { drawn = Math.round(speed); phone.userData.draw(drawn, step >= 2 ? 70 : 100, false); }
+          phone.rotation.y = Math.sin(t * .6 + 1) * .35;
+          core.rotation.set(t * .4, t * .6, 0); shell.rotation.set(-t * .2, -t * .3, 0);
+          coreMat.emissiveIntensity = lerp(coreMat.emissiveIntensity, step >= 3 ? .25 : 1.4, k);
+          halo.material.opacity = lerp(halo.material.opacity, step >= 3 ? .1 : .45, k);
+          locks.forEach((l, i) => {
+            const on = step >= i + 1;
+            l.scale.setScalar(lerp(l.scale.x, on ? .4 : .001, k));
+            l.visible = l.scale.x > .02;
+            rings[i].material.emissive.setHex(on ? 0xff3b52 : 0x000000);
+          });
+          link.visible = step >= 4;
+          link.scale.x = step >= 4 ? lerp(link.scale.x, 1, k) : .01;
+        } };
+    },
+
     // A usage meter: ask questions until the plan's limit is reached.
     limits(M) {
       const T = M.THREE, g = M.group();

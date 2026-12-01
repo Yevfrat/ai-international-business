@@ -7,7 +7,7 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 <div id="backdrop"></div>
@@ -41,7 +41,7 @@
     <li><i>🌍</i><b>Opportunity</b><p>How it helps global business</p></li>
     <li><i>😟</i><b>The Fear</b><p>Will it take our jobs?</p></li>
     <li><i>🔍</i><b>Reality Check</b><p>Meta, Microsoft, Klarna, Harvard</p></li>
-    <li><i>💡</i><b>The Limits</b><p>The light bulb lesson</p></li>
+    <li><i>💡</i><b>The Limits</b><p>Lamp, iPhone, then AI</p></li>
     <li><i>🚀</i><b>The Future</b><p>What we should do</p></li>
   </ol>
 </section>
@@ -418,22 +418,107 @@
   </div>
 </section>
 
-<section class="slide" data-part="limits" data-scene="limits" data-steps="2">
-  <p class="kicker">The Limits · Our question</p>
-  <h2>Could AI be <em>limited</em> too?</h2>
-  <p>AI is already sold in levels. Try it:</p>
+<section class="slide" data-part="limits" data-scene="phone">
+  <p class="kicker">The Limits · The iPhone story</p>
+  <h2><span data-logo="apple"></span> The iPhone <em>slowdown</em></h2>
+  <p>In 2017 an update <b>slowed some iPhones</b> with worn batteries. Apple said this stopped sudden shutdowns. Buyers were <b>not clearly told</b>.</p>
+  <label>Battery health (%) <output></output><input type="range" id="p-health" min="60" max="100" step="5" value="100"></label>
+  <div class="row">
+    <button data-act="manage" class="on">Slowdown update: ON</button>
+    <button class="ghost" data-act="battery">New battery</button>
+  </div>
+  <div class="stats">
+    <div><span id="p-speed">100%</span><small>phone speed</small></div>
+    <div><span id="p-risk">Low</span><small>risk of sudden shutdown</small></div>
+  </div>
+  <figure data-photo="iphone" class="small"></figure>
+  <p class="note">Speed numbers are invented to show the idea. In 2018 Apple cut the battery price from $79 to $29.</p>
+</section>
+
+<section class="slide wide" data-part="limits" data-scene="ambient" data-steps="3">
+  <p class="kicker">The Limits · iPhone timeline</p>
+  <h2>From a quiet update to <em>fines</em></h2>
+  <ol class="tl six">
+    <li><time>Early 2017</time><span data-logo="apple"></span><p><b>Update</b>iOS 10.2.1 adds power management</p></li>
+    <li><time>Dec 2017</time><span data-logo="apple"></span><p><b>Discovery</b>A tester shows the slowdown. Apple confirms it and apologises</p></li>
+    <li data-step="1"><time>2018</time><span data-logo="apple"></span><p><b>Batteries</b>$29 replacements. Over 11 million batteries changed</p></li>
+    <li data-step="2"><time>Oct 2018</time><span data-logo="it"></span><p><b>Italy</b>Fines Apple €10 million and Samsung €5 million over updates</p></li>
+    <li data-step="3"><time>Feb 2020</time><span data-logo="fr"></span><p><b>France</b>Apple pays €25 million for not informing users</p></li>
+    <li data-step="3"><time>2020</time><span data-logo="usa"></span><p><b>United States</b>Up to $500 million to users, $113 million to states</p></li>
+  </ol>
+  <div class="grid3">
+    <div class="card"><b>Apple’s reason</b><p>An old battery cannot give peak power. Slowing the chip avoids sudden shutdowns.</p></div>
+    <div class="card" data-step="1"><b>Critics’ concern</b><p>People may think the phone is old and buy a new one, although a battery could fix it.</p></div>
+    <div class="card accent" data-step="3"><b>Important</b><p>In the US settlement with states, Apple did <b>not admit</b> wrongdoing.</p></div>
+  </div>
+</section>
+
+<section class="slide wide" data-part="limits" data-scene="ambient" data-steps="3">
+  <p class="kicker">The Limits · Company strategies</p>
+  <h2><span data-logo="apple"></span> Limit, then <em>offer an upgrade</em></h2>
+  <div class="grid3 tall">
+    <div class="card">
+      <h3>💾 Storage ladder <small>US$ per month · 5 GB is free</small></h3>
+      <div class="vbars" style="--max:60">
+        <div style="--v:0.99" data-tip="50 GB: $0.99 a month"><span><i><b>1</b></i></span><small>50 GB</small></div>
+        <div style="--v:2.99" data-tip="200 GB: $2.99 a month"><span><i><b>3</b></i></span><small>200 GB</small></div>
+        <div style="--v:9.99" data-tip="2 TB: $9.99 a month"><span><i><b>10</b></i></span><small>2 TB</small></div>
+        <div style="--v:29.99" data-tip="6 TB: $29.99 a month"><span><i><b>30</b></i></span><small>6 TB</small></div>
+        <div style="--v:59.99" data-tip="12 TB: $59.99 a month"><span><i><b>60</b></i></span><small>12 TB</small></div>
+      </div>
+      <p class="note">Prices rounded. Need more space? Pay more.</p>
+    </div>
+    <div class="stack">
+      <div class="card" data-step="1"><b>📱 New device</b><p>Apple Intelligence needs an iPhone 15 Pro, or an iPhone 16 or later.</p></div>
+      <div class="card accent" data-step="2"><b>🤖 AI limits</b><p>Some AI features have <b>daily limits</b>. Apple says more access will be <b>available for a fee</b> in the future.</p></div>
+      <div class="card" data-step="3"><b>🔧 Repair control</b><p>Software checks on replacement parts were criticised. Oregon banned this “parts pairing” by law (2024).</p></div>
+    </div>
+    <figure data-photo="applestore"></figure>
+  </div>
+  <p class="note">Selling levels and upgrades is a normal business model. The fines above were about not telling customers clearly. Apple pages checked in 2026.</p>
+</section>
+
+<section class="slide" data-part="limits" data-scene="compare" data-steps="4">
+  <p class="kicker">The Limits · The comparison</p>
+  <h2>Lamp, iPhone, <em>AI</em></h2>
+  <p>Three products. One pattern: a <b>limit</b> appears.</p>
+  <div class="card" data-step="1"><b>💡 Lamp, 1924</b><p>Makers secretly agreed: life about 1,000 hours.</p></div>
+  <div class="card" data-step="2"><b>📱 iPhone, 2017</b><p>An update lowered speed on worn batteries.</p></div>
+  <div class="card" data-step="3"><b>🤖 AI, 2026</b><p>Daily usage limits. More use costs more.</p></div>
+  <div class="card accent" data-step="4"><b>Our claim: AI will be limited too.</b> In fact, it has already started.</div>
+</section>
+
+<section class="slide wide" data-part="limits" data-scene="ambient" data-steps="3">
+  <p class="kicker">The Limits · Side by side</p>
+  <h2>Same pattern, <em>different reasons</em></h2>
+  <table class="compare">
+    <thead><tr><th></th><th>💡 Lamp</th><th>📱 iPhone</th><th>🤖 AI</th></tr></thead>
+    <tbody>
+      <tr><th>What is limited?</th><td>Hours of light</td><td>Speed</td><td>Daily use and best features</td></tr>
+      <tr><th>How?</th><td>Agreement between makers, with fines</td><td>Software update</td><td>Usage limits and paid plans</td></tr>
+      <tr data-step="1"><th>Reason</th><td>A shared standard, set in private. Profit is the usual explanation</td><td>Apple: to stop sudden shutdowns</td><td>Our view: computing power is expensive</td></tr>
+      <tr data-step="2"><th>Were buyers told?</th><td>Not openly</td><td>Not clearly at first</td><td>Yes, announced openly</td></tr>
+      <tr data-step="2"><th>What the buyer does</th><td>Buys bulbs more often</td><td>Changes the battery or the phone</td><td>Waits, or pays for more</td></tr>
+    </tbody>
+  </table>
+  <div class="card accent" data-step="3"><b>Our claim: AI will be limited too.</b> The lesson from the lamp and the iPhone: ask <b>who sets the limit</b>, <b>why</b>, and <b>what it costs</b> to remove it. We found no evidence of a secret AI cartel.</div>
+</section>
+
+<section class="slide" data-part="limits" data-scene="limits" data-steps="3">
+  <p class="kicker">The Limits · Happening now</p>
+  <h2>AI is <em>already</em> limited</h2>
+  <p>Try it:</p>
   <div class="row">
     <button data-plan="5" class="on">Free</button>
     <button data-plan="12">Paid</button>
     <button data-plan="30">Premium</button>
-  </div>
-  <div class="row">
-    <button data-act="ask">Ask AI a question</button>
+    <button data-act="ask">Ask AI</button>
     <button class="ghost" data-act="day">New day</button>
   </div>
   <p id="q-status" class="card"></p>
-  <div class="card" data-step="1"><span data-logo="openai"></span> 2026: ads tested in ChatGPT’s <b>Free</b> and low-cost <b>Go</b> plans in the US. Higher paid plans have none.</div>
-  <div class="card" data-step="2"><span data-logo="github"></span> June 2026: GitHub Copilot moved to <b>usage-based billing</b>: heavier use draws more credits.</div>
+  <div class="card" data-step="1"><span data-logo="apple"></span> Nov 2026: <b>daily limits</b> on some AI features. More access “for a fee in the future”.</div>
+  <div class="card" data-step="2"><span data-logo="openai"></span> 2026: ads tested in ChatGPT’s <b>Free</b> and <b>Go</b> plans in the US.</div>
+  <div class="card" data-step="3"><span data-logo="github"></span> June 2026: Copilot moved to <b>usage-based billing</b>.</div>
   <p class="note">The numbers of questions in the simulation are invented.</p>
 </section>
 
@@ -455,7 +540,7 @@
     </div>
     <figure data-photo="microsoft"></figure>
   </div>
-  <div class="card accent" data-step="2"><b>Two forces pull in opposite directions:</b> technology makes each answer cheaper, while chips, power and growing demand cost money. A limit today usually has a visible cost behind it. That is <b>not proof of a cartel</b>.</div>
+  <div class="card accent" data-step="2"><b>Why we expect limits:</b> each answer gets cheaper, but demand, chips and power grow fast. Someone has to pay, so providers <b>ration</b> use. This is a visible cost, <b>not proof of a cartel</b>.</div>
 </section>
 
 <section class="slide wide" data-part="limits" data-scene="ambient" data-steps="3">
@@ -469,7 +554,7 @@
     <article class="card" data-step="3"><i>⚖️</i><h3>C · Ruled like a utility</h3><p>Governments set rules on safety, fairness and access.</p>
       <dl><dt>Signals for</dt><dd>EU AI Act, national AI strategies</dd><dt>Signals against</dt><dd>Countries disagree</dd><dt>Watch</dt><dd>New competition cases and laws</dd></dl></article>
   </div>
-  <div class="card accent" data-step="3"><b>Our guess:</b> a mix. Basic AI gets cheap, the strongest AI stays paid. <b>Business lesson:</b> do not depend on only one supplier.</div>
+  <div class="card accent" data-step="3"><b>Our position: AI will be limited too.</b> Basic AI: cheap or free, with a cap. Strongest AI: paid. <b>Business lesson:</b> plan for limits and do not depend on only one supplier.</div>
 </section>
 
 <!-- ========== FUTURE ========== -->
@@ -534,7 +619,7 @@
   <ul class="steps">
     <li data-step="1"><b>Start from tasks,</b> not from headcount targets.</li>
     <li data-step="2"><b>Measure first:</b> test, count the full cost, then grow.</li>
-    <li data-step="3"><b>Keep people in the loop,</b> invest in skills and avoid dependence.</li>
+    <li data-step="3"><b>Keep people in the loop</b> and plan for AI limits and costs.</li>
   </ul>
   <p id="final-poll" class="card"></p>
   <p class="lead">Has your answer changed? Questions?</p>
@@ -570,6 +655,16 @@
       <li><a href="https://hbr.org/2026/08/ai-transformation-requires-redesigning-work-not-cutting-roles" target="_blank" rel="noopener">HBR, August 2026</a></li>
       <li><a href="https://en.wikipedia.org/wiki/Phoebus_cartel" target="_blank" rel="noopener">Wikipedia: Phoebus cartel</a></li>
       <li><a href="https://spectrum.ieee.org/the-great-lightbulb-conspiracy" target="_blank" rel="noopener">IEEE Spectrum: The great lightbulb conspiracy</a></li>
+    </ul>
+    <ul>
+      <li><a href="https://en.wikipedia.org/wiki/Batterygate" target="_blank" rel="noopener">Wikipedia: Batterygate</a></li>
+      <li><a href="https://techcrunch.com/2017/12/28/apple-apologizes-for-not-being-clearer-about-slowing-down-iphones-with-older-batteries" target="_blank" rel="noopener">TechCrunch: Apple apologises (2017)</a></li>
+      <li><a href="https://en.agcm.it/en/media/press-releases/2018/10/PS11009-PS11039" target="_blank" rel="noopener">Italy’s competition authority: Apple and Samsung (2018)</a></li>
+      <li><a href="https://techcrunch.com/2020/02/07/apple-fined-27-million-for-throttling-old-iphones-without-telling-users" target="_blank" rel="noopener">TechCrunch: French fine (2020)</a></li>
+      <li><a href="https://www.npr.org/2020/11/18/936268845/apple-agrees-to-pay-113-million-to-settle-batterygate-case-over-iphone-slowdowns" target="_blank" rel="noopener">NPR: US states settlement (2020)</a></li>
+      <li><a href="https://support.apple.com/121115" target="_blank" rel="noopener">Apple Support: Apple Intelligence devices and limits</a></li>
+      <li><a href="https://support.apple.com/en-us/108047" target="_blank" rel="noopener">Apple Support: iCloud+ plans and prices</a></li>
+      <li><a href="https://techcrunch.com/2024/03/27/oregon-signs-right-to-repair-into-law" target="_blank" rel="noopener">TechCrunch: Oregon right-to-repair law (2024)</a></li>
       <li><a href="https://www.techcrunch.com/2026/02/09/chatgpt-rolls-out-ads/" target="_blank" rel="noopener">TechCrunch: ads in ChatGPT (2026)</a></li>
       <li><a href="https://github.blog/news-insights/company-news/github-copilot-is-moving-to-usage-based-billing/" target="_blank" rel="noopener">GitHub: usage-based billing (2026)</a></li>
       <li><a href="https://www.iea.org/reports/energy-and-ai/executive-summary" target="_blank" rel="noopener">IEA: Energy and AI</a></li>
@@ -596,10 +691,10 @@
   <button id="full" aria-label="Full screen">⛶</button>
 </nav>
 
-<script src="js/assets.js"></script>
-<script src="js/deck.js"></script>
-<script src="js/models.js"></script>
-<script src="js/scenes.js"></script>
+<script src="js/assets.js?v=3"></script>
+<script src="js/deck.js?v=3"></script>
+<script src="js/models.js?v=3"></script>
+<script src="js/scenes.js?v=3"></script>
 <script type="module">
   try {
     const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
